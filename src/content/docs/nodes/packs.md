@@ -114,6 +114,8 @@ An unknown key is refused, so a typo shows in the preview. More about each part:
 - **`package`** — the one Python package it ships; its name must not be one an installed module already
   uses, and no other root folder may be a package.
 - a **`widgets/`** folder — [custom widgets](/nodes/widgets/) for its nodes.
+- **its own palette category** — its nodes may set a `category` of their own, such as `docker`: the palette
+  shows it after the built-in categories, from Wirefly 0.11.
 - **`binary`, `library`** — how the preview tells whether a `[[system]]` need is there: a command on the
   `PATH`, a shared library where the system's linker finds it (Python's `ctypes.util.find_library`: on macOS,
   the standard folders only, not Homebrew's). With both, both must be found; with neither, the preview shows

@@ -14,7 +14,7 @@ Class attributes, read by the palette and the editor:
 | --- | --- | --- |
 | `type` | — | The node's identifier in the flow files. Required, lowercase, unique. |
 | `label` | `type` | Its name in the palette and on the canvas. |
-| `category` | `"common"` | Its palette category: `common`, `function`, `logic`, `network`, `home`, `parser`, `sequence`, `dashboard`, `storage`, `desktop`, `voice`, `servers`. |
+| `category` | `"common"` | Its palette category: `common`, `function`, `logic`, `network`, `home`, `parser`, `sequence`, `dashboard`, `storage`, `desktop`, `voice`, `servers`, or one of its own, such as a pack's `docker`: lowercase words joined by `-`, shown after the built-in ones under its name (`home-lab` → Home lab). |
 | `icon` | `"box"` | A [Lucide](https://lucide.dev/icons/) icon name, kebab-case. |
 | `description` | first line of the help | The short description of the palette. |
 | `help` | the class docstring | The Help panel, in Markdown. |
