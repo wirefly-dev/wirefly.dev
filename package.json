@@ -3,11 +3,12 @@
   "type": "module",
   "version": "0.9.0",
   "scripts": {
-    "reference": "cd ../backend && uv run python scripts/node_reference.py ../site/src/content/docs/reference",
+    "reference": "uv run --project ${WIREFLY_DIR:-../wirefly}/backend python ${WIREFLY_DIR:-../wirefly}/backend/scripts/node_reference.py src/content/docs/reference",
     "dev": "npm run reference && astro dev",
     "build": "npm run reference && astro build && node scripts/check-base.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "uv run --project ${WIREFLY_DIR:-../wirefly}/backend pytest -q -p no:cacheprovider tests"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",

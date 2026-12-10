@@ -1,0 +1,88 @@
+name: Site
+
+# wirefly.dev. The site documents Wirefly's releases: main is built against Wirefly's latest release and
+# deployed to GitHub Pages; develop and pull requests are built (not deployed) against Wirefly's develop,
+# so a broken page, link or snippet is caught before release. The node reference is generated from the
+# Wirefly checked out, and the Python snippets run against it.
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *" # daily: picks up a new Wirefly release without a push here
+  workflow_dispatch:
+    inputs:
+      wirefly_ref:
+        description: "Wirefly branch, tag or commit to build against (default: latest release on main, develop elsewhere)"
+        required: false
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    env:
+      WIREFLY_DIR: ${{ github.workspace }}/wirefly
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+      - id: wirefly
+        name: Which Wirefly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ inputs.wirefly_ref }}
+        run: |
+          if [ -n "$ASKED" ]; then ref=$ASKED
+          elif [ "$GITHUB_REF" = refs/heads/main ]; then ref=$(gh release view --repo wirefly-dev/wirefly --json tagName -q .tagName)
+          else ref=develop
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Building against Wirefly $ref" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        with:
+          repository: wirefly-dev/wirefly
+          ref: ${{ steps.wirefly.outputs.ref }}
+          path: wirefly
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.8"
+          enable-cache: true
+          cache-dependency-glob: wirefly/backend/uv.lock
+      - run: uv sync --frozen
+        working-directory: wirefly/backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - run: npm test # the Python snippets run against this Wirefly
+        working-directory: site
+      - run: npm run build # node reference, Astro, link and base-path checks
+        working-directory: site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,14 +1,15 @@
 // Screenshots of the Wirefly app for the site, in light and dark.
 //
 // Two throwaway copies of the example projects, an MQTT broker so that MQTT nodes show "connected":
-//   cp -r examples/home /tmp/bn-home && cp site/src/snippets/thermostat.py /tmp/bn-home/nodes/
+//   (from Wirefly's repository, next to this one: ../wirefly)
+//   cp -r examples/home /tmp/bn-home && cp ../wirefly.dev/src/snippets/thermostat.py /tmp/bn-home/nodes/
 //   (and drop `desktop` from /tmp/bn-home/wirefly.yaml: its nodes only run in the desktop app)
 //   cp -r examples/tests /tmp/bn-tests
 //   any MQTT broker on localhost:1884 (mosquitto -p 1884, or the test suite's MiniBroker)
 //   cd backend && MQTT_BROKER=localhost:1884 uv run wirefly run --port 1891 /tmp/bn-home
 //   cd backend && MQTT_BROKER=localhost:1884 uv run wirefly run --port 1892 /tmp/bn-tests
 // The `mcp` scene expects the "Bedroom heating" tab, created through the MCP server (see the AI guide).
-// Then, from site/:  node scripts/captures.mjs [scene ...]
+// Then, from this repository:  node scripts/captures.mjs [scene ...]
 //
 // Needs a Chromium (CHROMIUM, default /usr/bin/chromium). Writes src/assets/captures/<name>-<theme>.webp.
 // With no argument, every scene is taken; name scenes to retake only those.
