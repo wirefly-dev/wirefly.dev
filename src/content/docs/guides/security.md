@@ -34,6 +34,10 @@ the messages on the wires. The **Flow** widget, which shows a whole flow, stays 
 own password, two-factor authentication, passkeys and sessions, but gets no access tokens. There is always at
 least one admin.
 
+A change takes effect at once, on screens already open too: an account whose role changes, that is removed,
+signed out, or whose password is changed elsewhere loses its live view within seconds, and the page starts
+again as what the account is now (or on the sign-in page).
+
 **Your account**, in **Settings → Account** (or from your avatar, top right):
 
 - **Password**: at least 10 characters.
