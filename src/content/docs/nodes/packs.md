@@ -19,7 +19,8 @@ check Wirefly made**, passed (✓), with a warning (⚠, installable but read it
 installable): its manifest, its name, the Wirefly and the system it runs on, symbolic links, its node files,
 its Python package and dependencies, its widgets, what it needs on this computer (PortAudio, espeak-ng…,
 found or missing, with the command that installs them), its example and test flows. One line by the
-**Install** button sums them up. Then the code of each node file. **That code runs on the Wirefly server
+**Install** button sums them up. [Pack checks](/nodes/pack-checks/) explains each check, and how to fix the
+one that failed. Then the code of each node file. **That code runs on the Wirefly server
 with the server's rights**: install only what you trust.
 
 A pack that cannot run here is not loaded, and the **Packs** tab says why: a pack installed before
@@ -104,7 +105,8 @@ flows = ["examples/voice.yaml"]
 flows = "examples/tests"
 ```
 
-An unknown key is refused, so a typo shows in the preview. More about each part:
+An unknown key is refused, so a typo shows in the preview. While you write a pack, `wirefly pack check`
+runs every check of the preview on your folder: see [Pack checks](/nodes/pack-checks/). More about each part:
 
 - **`requires`** — the Python packages it needs, named with versions only (`HAP-python>=4.9,<5`; no `-r`,
   `-e`, options, URLs or paths). They are installed into the project (`nodes/packs/.deps/`, left out of

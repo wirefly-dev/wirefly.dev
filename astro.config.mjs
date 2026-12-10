@@ -32,7 +32,7 @@ export default defineConfig({
 					'dashboard', 'charts', 'subflows', 'variables', 'server-nodes',
 					'apple-home', 'ai-mcp', 'from-node-red', 'security',
 				]),
-				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'testing']),
+				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'pack-checks', 'testing']),
 				{ label: 'Node reference', collapsed: true, items: [{ autogenerate: { directory: 'reference', collapsed: true } }] },
 				section('Contributing', 'contributing', ['architecture', 'tests', 'git-flow']),
 			],
