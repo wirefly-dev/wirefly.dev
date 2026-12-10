@@ -24,10 +24,12 @@ Check the preview — the code, and the Python packages it installs (HAP-python 
 The Home app finds the bridge through mDNS on your local network:
 
 - Wirefly and the iPhone must be on the **same network** (same Wi-Fi or VLAN, multicast allowed);
-- with Docker, run Wirefly on the **host network**, with the override file:
+- with Docker, run Wirefly on the **host network**. The pack's repository has a compose file that does it,
+  with the published image and a broker reachable from this machine only:
 
   ```bash
-  docker compose -f docker-compose.yml -f docker-compose.apple-home.yml up --build
+  git clone https://github.com/wirefly-dev/wirefly-apple-home && cd wirefly-apple-home
+  docker compose up -d
   ```
 
 ## Pair

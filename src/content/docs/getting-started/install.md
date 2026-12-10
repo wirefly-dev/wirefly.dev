@@ -58,10 +58,12 @@ docker compose up --build
 Wirefly is on `http://localhost:1890`, the broker on port **1883**.
 
 **Apple Home.** To pair Wirefly with the Home app (HomeKit), Wirefly must be on your
-network directly, not behind Docker's bridge. Add the override file:
+network directly, not behind Docker's bridge. The [Apple Home pack](https://github.com/wirefly-dev/wirefly-apple-home)
+has a compose file that does it, with the published image:
 
 ```bash
-docker compose -f docker-compose.yml -f docker-compose.apple-home.yml up --build
+git clone https://github.com/wirefly-dev/wirefly-apple-home && cd wirefly-apple-home
+docker compose up -d
 ```
 
 More in [Apple Home](/guides/apple-home/).
