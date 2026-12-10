@@ -1,7 +1,7 @@
 {
   "name": "wirefly-site",
   "type": "module",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "scripts": {
     "reference": "uv run --project ${WIREFLY_DIR:-../wirefly}/backend python ${WIREFLY_DIR:-../wirefly}/backend/scripts/node_reference.py src/content/docs/reference",
     "dev": "npm run reference && astro dev",

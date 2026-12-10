@@ -30,7 +30,7 @@ browser ── HTTP + WebSocket ──▶  server.py (FastAPI)  ──▶  runti
 | `desktop/` | The desktop app's packaging (PyInstaller). |
 | `examples/home/` | The example project. |
 | `examples/tests/` | The test project, generated: one self-checking flow per node behaviour. |
-| `site/` | This site: Astro + Starlight; the node reference is generated from the code. |
+| *(own repository)* | This site, [wirefly.dev](https://github.com/wirefly-dev/wirefly.dev): Astro + Starlight; the node reference is generated from Wirefly's code. |
 
 ## How a message travels
 
