@@ -30,7 +30,7 @@ export default defineConfig({
 				section('Getting started', 'getting-started', ['install', 'first-flow']),
 				section('Guides', 'guides', [
 					'dashboard', 'charts', 'subflows', 'variables', 'server-nodes',
-					'apple-home', 'ai-mcp', 'from-node-red', 'security',
+					'apple-home', 'ai-mcp', 'from-node-red', 'phone', 'security',
 				]),
 				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'pack-checks', 'testing']),
 				{ label: 'Node reference', collapsed: true, items: [{ autogenerate: { directory: 'reference', collapsed: true } }] },
