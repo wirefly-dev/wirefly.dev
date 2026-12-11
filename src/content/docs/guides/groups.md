@@ -17,8 +17,13 @@ nodes*). The frame fits its nodes and follows them as they move.
 - **Rename**: double-click the title.
 - **Right-click the title** for the menu: rename, choose a colour, select its nodes, or **Ungroup** (the
   nodes stay).
-- **Take nodes out**: select them, <kbd>Ctrl</kbd> <kbd>K</kbd> › *Remove selected nodes from their
-  group*. A group left empty is gone.
+- **Add a node**: drag it into the frame and let go. A node dropped where frames overlap joins the
+  smallest one.
+- **Take a node out**: drag it out of the frame. Or select nodes, then <kbd>Ctrl</kbd> <kbd>K</kbd> ›
+  *Remove selected nodes from their group*. A group left empty is gone.
+- **Copy and paste** keep the groups: a pasted copy of grouped nodes comes with its own frame.
+
+Subflows have groups too, made the same way inside the subflow.
 
 Undo works for all of it. Groups are saved at the next **Deploy**, at the top of the flow's YAML file:
 
