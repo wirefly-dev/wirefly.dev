@@ -1,6 +1,6 @@
 ---
-title: Disable nodes and flows
-description: Keep a node or a whole flow in the project without running it.
+title: Disable nodes, wires and flows
+description: Keep a node, a wire or a whole flow in the project without running it.
 ---
 
 A disabled node stays in its flow, with its settings and its wires, but is not started. A message sent
@@ -25,6 +25,12 @@ Right-click its tab › **Disable flow**, or <kbd>Ctrl</kbd> <kbd>K</kbd> › *D
 tab is struck through and a banner over the canvas says none of its nodes run, with an **Enable** button.
 A Link node sending to a disabled flow reaches nothing there.
 
+## A wire
+
+Right-click a wire › **Disable wire**: it stays drawn, dashed, but carries nothing. **Enable wire** mends
+it. Several at once: select them, <kbd>Ctrl</kbd> <kbd>K</kbd> › *Disable selected wires*. Both nodes keep
+running, and the node's other wires still send.
+
 ## On the dashboard
 
 A widget whose node, or whose flow, is disabled stays on its page and says so.
@@ -32,4 +38,5 @@ A widget whose node, or whose flow, is disabled stays on its page and says so.
 ## In the project files
 
 A disabled node has `disabled: true` in its flow's YAML file, next to its type; a disabled flow has it
-at the top of the file. Nothing is written for the others.
+at the top of the file. A cut wire stays in `wires` and is listed again in `wires_off`. Nothing is written
+for the others.
