@@ -1,0 +1,12 @@
+# The pack catalogue: wirefly.dev/packs.json, read by Wirefly's Manage palette › Install.
+#
+# `npm run packs` (part of `npm run build`) installs each pack below as Manage palette would, with the
+# Wirefly the site is built against, and lists only those that pass every check. A pack that fails is left
+# out of this build (and named in the build log), not the whole site.
+#
+# url: an https git repository. ref (optional): a branch or tag; the default branch otherwise.
+packs:
+  - url: https://github.com/wirefly-dev/wirefly-apple-home.git
+  - url: https://github.com/wirefly-dev/wirefly-docker.git
+  - url: https://github.com/wirefly-dev/wirefly-postgres.git
+  - url: https://github.com/wirefly-dev/wirefly-voice.git
