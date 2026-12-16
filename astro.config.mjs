@@ -29,10 +29,10 @@ export default defineConfig({
 			sidebar: [
 				section('Getting started', 'getting-started', ['install', 'first-flow']),
 				section('Guides', 'guides', [
-					'dashboard', 'charts', 'subflows', 'groups', 'variables', 'disabling', 'notifications', 'server-nodes',
+					'dashboard', 'charts', 'subflows', 'groups', 'variables', 'disabling', 'history', 'notifications', 'server-nodes',
 					'apple-home', 'ai-mcp', 'from-node-red', 'phone', 'security',
 				]),
-				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'pack-checks', 'testing']),
+				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'catalog', 'pack-checks', 'testing']),
 				{ label: 'Node reference', collapsed: true, items: [{ autogenerate: { directory: 'reference', collapsed: true } }] },
 				section('Contributing', 'contributing', ['architecture', 'tests', 'git-flow']),
 			],

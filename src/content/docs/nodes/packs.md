@@ -7,6 +7,10 @@ description: Install nodes from a file or a git repository, update them, and sha
 
 ## Install
 
+- **A pack from wirefly.dev** — the [pack catalogue](/nodes/catalog/): packs that pass every install check
+  with the newest Wirefly. **Install…** opens the same preview as a git install, run again on your server.
+  Wirefly reads the catalogue (`https://wirefly.dev/packs.json`) when the tab opens, and keeps it an hour;
+  `WIREFLY_CATALOG_URL` points it elsewhere (a mirror, or a `file://` path on a machine without internet).
 - **A node from a `.py` file** — a Node Studio file someone shared. It goes to the project's `nodes/`
   folder, like the nodes you write.
 - **A pack from a git repository** — an `https://` or `ssh://` address, optionally a branch or a tag. The
