@@ -10,6 +10,7 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-apsystems.git
   - url: https://github.com/wirefly-dev/wirefly-docker.git
   - url: https://github.com/wirefly-dev/wirefly-email.git
+  - url: https://github.com/wirefly-dev/wirefly-esphome.git
   - url: https://github.com/wirefly-dev/wirefly-influxdb.git
   - url: https://github.com/wirefly-dev/wirefly-lg-thinq.git
   - url: https://github.com/wirefly-dev/wirefly-llm.git
