@@ -9,10 +9,13 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-apple-home.git
   - url: https://github.com/wirefly-dev/wirefly-apsystems.git
   - url: https://github.com/wirefly-dev/wirefly-docker.git
+  - url: https://github.com/wirefly-dev/wirefly-email.git
   - url: https://github.com/wirefly-dev/wirefly-lg-thinq.git
   - url: https://github.com/wirefly-dev/wirefly-llm.git
+  - url: https://github.com/wirefly-dev/wirefly-notifications.git
   - url: https://github.com/wirefly-dev/wirefly-postgres.git
   - url: https://github.com/wirefly-dev/wirefly-renault.git
   - url: https://github.com/wirefly-dev/wirefly-serial-net.git
   - url: https://github.com/wirefly-dev/wirefly-sun-calendar.git
   - url: https://github.com/wirefly-dev/wirefly-voice.git
+  - url: https://github.com/wirefly-dev/wirefly-zigbee2mqtt.git
