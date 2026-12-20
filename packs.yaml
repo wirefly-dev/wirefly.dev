@@ -9,6 +9,7 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-apple-home.git
   - url: https://github.com/wirefly-dev/wirefly-apsystems.git
   - url: https://github.com/wirefly-dev/wirefly-docker.git
+  - url: https://github.com/wirefly-dev/wirefly-lg-thinq.git
   - url: https://github.com/wirefly-dev/wirefly-llm.git
   - url: https://github.com/wirefly-dev/wirefly-postgres.git
   - url: https://github.com/wirefly-dev/wirefly-serial-net.git
