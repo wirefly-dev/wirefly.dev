@@ -36,13 +36,19 @@ templates list above, or copy the folder (below).
 
 ## Export a flow
 
-Right-click a flow tab › **Export…**, or <kbd>Ctrl</kbd> <kbd>K</kbd> › *Export this flow (Wirefly file)…*:
+Right-click a flow tab › **Export…**, or <kbd>Ctrl</kbd> <kbd>K</kbd> › *Export this flow or subflow (Wirefly file)…*:
 the browser downloads the tab as it is in the editor, deployed or not, as one `.yaml` file — the same
 format, so anyone imports it as above.
 
-The file stands alone: the code of Function and Template nodes is written into it. **Passwords and secret
-variables are left out** (an MQTT broker's password, the secret rows of an Env node): whoever imports it
-types their own. A Subflow used in the tab is not part of the file.
+The file stands alone: the code of Function and Template nodes is written into it, and so is every
+**subflow** the tab uses, with the subflows those use in turn. **Passwords and secret variables are left out**
+(an MQTT broker's password, the secret rows of an Env node): whoever imports it types their own.
+
+To share a subflow on its own, open it and press the export button of its panel (or <kbd>Ctrl</kbd> <kbd>K</kbd>
+› *Export this flow or subflow…* while it is open): the file holds the subflow and those it uses, and no tab.
+
+On import, the subflows of a file are always added as **new** subflows, even when the project has one with the
+same name: the imported flow uses its own copies, and yours are left as they are.
 
 ## Node-RED flows
 
