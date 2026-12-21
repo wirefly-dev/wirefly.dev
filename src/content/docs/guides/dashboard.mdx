@@ -28,7 +28,7 @@ is edited on a wider screen: see [On a phone](/guides/phone/).
 ## Take input
 
 Some widgets send messages when you use them: **Button** (a press), **Switch** (on / off), **Slider**
-(a number). Wire their output to the rest of the flow. A Switch and a Slider also follow what they
+(a number), **Thermostat** (a target temperature), **Form** (everything filled in, at once). Wire their output to the rest of the flow. A Switch and a Slider also follow what they
 receive: a switch turned on by an automation shows *on*.
 
 ## The widgets
@@ -42,6 +42,11 @@ receive: a switch turned on by an automation shows *on*.
 | [Energy flow](/reference/dashboard/ui-energy-flow/) | Solar, grid, battery and home, with the power moving between them, animated. |
 | [Table](/reference/dashboard/ui-table/) | Rows (containers, torrents, a query's results) sorted by a click on a column and filtered by a search box. A click on a row sends it. |
 | [Map](/reference/dashboard/ui-map/) | One marker per `topic` on OpenStreetMap, with the trace of its last positions: a car, a phone, a bike. |
+| [Thermostat](/reference/dashboard/ui-thermostat/) | A dial with the target and room temperatures and the mode; turning it sends the new target. |
+| [Form](/reference/dashboard/ui-form/) | Text, numbers, lists and dates, sent to the flow in one message. |
+| [Heatmap](/reference/dashboard/ui-heatmap/) | One square per day, darker for a bigger value: energy, rain, commits. |
+| [Status](/reference/dashboard/ui-status/) | One line per device, green when up, red when down. |
+| [Image](/reference/dashboard/ui-image/) | A camera snapshot, refreshed, or a picture from the flow. |
 | [Notification](/reference/dashboard/ui-notification/) | A pop-up message on every open dashboard. |
 | [Flow view](/reference/dashboard/ui-flow/) | A flow tab, live: statuses, messages pulsing on the wires. Tapping an Inject node injects, a Button presses it. |
 | [Clock](/reference/dashboard/ui-clock/), [Timer](/reference/dashboard/ui-timer/), [Calendar](/reference/dashboard/ui-calendar/), [Alerts](/reference/dashboard/ui-alerts/) | Ready-made widgets: below. |
@@ -58,6 +63,22 @@ receive: a switch turned on by an automation shows *on*.
   wire a **Link in** to it to collect the alerts of every tab.
 
 The **Widgets** tab of the example project uses all four.
+
+## Prometheus and Grafana
+
+For graphs kept longer than a dashboard keeps them, Wirefly publishes numbers on `/api/metrics`, in
+Prometheus' format: messages sent and errors per node, uptime, deploys, and every
+[Metric](/reference/storage/metric/) node of your flows (`home_power_watts` becomes
+`wirefly_flow_home_power_watts`, one series per `msg.topic`). Prometheus reads it with an access token of
+a **view** account (see [Security](/guides/security/)):
+
+```yaml
+scrape_configs:
+  - job_name: wirefly
+    metrics_path: /api/metrics
+    authorization: {credentials: wfy_…}
+    static_configs: [{targets: ["wirefly.home:1890"]}]
+```
 
 ## Custom widgets
 
