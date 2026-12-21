@@ -78,7 +78,8 @@ def page(packs: list[dict[str, Any]], generated: str) -> str:
         "",
         "These packs pass every [install check](/nodes/pack-checks/) with Wirefly "
         f"{__version__}. Install one from **Manage palette › Install › From wirefly.dev**: Wirefly runs the "
-        "checks again on your server and shows them before anything is written.",
+        "checks again on your server and shows them before anything is written. Most packs ship example flows: "
+        "open them from *New flow from a template…* (see [Import a flow](/guides/import-flows/)).",
         "",
         "To list your own pack here, open a pull request on "
         "[wirefly-dev/wirefly.dev](https://github.com/wirefly-dev/wirefly.dev) that adds its repository to "

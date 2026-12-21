@@ -1,0 +1,45 @@
+---
+title: Import a flow
+description: Start from a ready-made flow, a pack's example, a flow file, or your Node-RED flows.
+---
+
+Every way below adds a **new tab** to the editor. Nothing runs until you press **Deploy**, so you can read
+the flow and change its settings first.
+
+## A template, or a pack's example
+
+<kbd>Ctrl</kbd> <kbd>K</kbd> › *New flow from a template…* lists:
+
+- the **templates** built into Wirefly: website watch, device presence, webhook to notification, MQTT sensor on
+  the dashboard, a test…;
+- the **example flows of the packs you installed**, tagged with the pack's name and `example`. The AI pack
+  brings *Ask AI* and *AI agent*, the voice pack *Voice* and *Voice assistant*.
+
+Pick one to see its description and nodes, then **Create tab**. A template or example that uses nodes from a
+pack you have not installed says which ones; install the pack from **Manage palette** first.
+
+This is the easiest way to try a pack: install it, then open its example from here.
+
+## A flow file
+
+A Wirefly flow is a YAML file: each tab of a project is one, in its `flows/` folder, and packs ship theirs in
+`examples/`. To bring one into your project — from another project, a pack's repository, or someone who sent
+it to you:
+
+1. The import button next to the flow tabs, or <kbd>Ctrl</kbd> <kbd>K</kbd> › *Import flows…*.
+2. Paste the file's content, or **Choose file…**, then **Convert**.
+3. **Add as a new tab**, then Deploy.
+
+The node ids are made new, so the copy never clashes with a tab you already have. A Function or Template whose
+code sits in a file of its own (`code: {$file: …}`) comes in empty when pasted: take such flows from the
+templates list above, or copy the folder (below).
+
+## Node-RED flows
+
+The same dialog takes a Node-RED export (JSON) and converts it: see [Coming from Node-RED](/guides/from-node-red/).
+
+## By copying files
+
+With Wirefly stopped, copy the flow's `.yaml` file (and its folder of code files, if it has one) into the
+project's `flows/` folder, then start Wirefly: the tab is loaded with the others. This keeps the node ids as
+they are, so do not copy the same flow twice.
