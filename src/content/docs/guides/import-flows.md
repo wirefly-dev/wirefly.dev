@@ -1,6 +1,6 @@
 ---
-title: Import a flow
-description: Start from a ready-made flow, a pack's example, a flow file, or your Node-RED flows.
+title: Import and export flows
+description: Start from a ready-made flow, a pack's example, a flow file or your Node-RED flows; share a flow as a file.
 ---
 
 Every way below adds a **new tab** to the editor. Nothing runs until you press **Deploy**, so you can read
@@ -33,6 +33,16 @@ it to you:
 The node ids are made new, so the copy never clashes with a tab you already have. A Function or Template whose
 code sits in a file of its own (`code: {$file: …}`) comes in empty when pasted: take such flows from the
 templates list above, or copy the folder (below).
+
+## Export a flow
+
+Right-click a flow tab › **Export…**, or <kbd>Ctrl</kbd> <kbd>K</kbd> › *Export this flow (Wirefly file)…*:
+the browser downloads the tab as it is in the editor, deployed or not, as one `.yaml` file — the same
+format, so anyone imports it as above.
+
+The file stands alone: the code of Function and Template nodes is written into it. **Passwords and secret
+variables are left out** (an MQTT broker's password, the secret rows of an Env node): whoever imports it
+types their own. A Subflow used in the tab is not part of the file.
 
 ## Node-RED flows
 
