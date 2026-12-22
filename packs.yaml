@@ -16,6 +16,7 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-llm.git
   - url: https://github.com/wirefly-dev/wirefly-notifications.git
   - url: https://github.com/wirefly-dev/wirefly-postgres.git
+  - url: https://github.com/wirefly-dev/wirefly-qbittorrent.git
   - url: https://github.com/wirefly-dev/wirefly-renault.git
   - url: https://github.com/wirefly-dev/wirefly-serial-net.git
   - url: https://github.com/wirefly-dev/wirefly-sun-calendar.git
