@@ -13,6 +13,7 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-esphome.git
   - url: https://github.com/wirefly-dev/wirefly-influxdb.git
   - url: https://github.com/wirefly-dev/wirefly-lg-thinq.git
+  - url: https://github.com/wirefly-dev/wirefly-linky.git
   - url: https://github.com/wirefly-dev/wirefly-llm.git
   - url: https://github.com/wirefly-dev/wirefly-notifications.git
   - url: https://github.com/wirefly-dev/wirefly-postgres.git
