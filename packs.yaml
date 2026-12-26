@@ -22,4 +22,5 @@ packs:
   - url: https://github.com/wirefly-dev/wirefly-serial-net.git
   - url: https://github.com/wirefly-dev/wirefly-sun-calendar.git
   - url: https://github.com/wirefly-dev/wirefly-voice.git
+  - url: https://github.com/wirefly-dev/wirefly-weather.git
   - url: https://github.com/wirefly-dev/wirefly-zigbee2mqtt.git
