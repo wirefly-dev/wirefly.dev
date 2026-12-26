@@ -29,8 +29,8 @@ export default defineConfig({
 			sidebar: [
 				section('Getting started', 'getting-started', ['install', 'first-flow']),
 				section('Guides', 'guides', [
-					'dashboard', 'charts', 'subflows', 'groups', 'variables', 'disabling', 'history', 'notifications', 'server-nodes',
-					'apple-home', 'ai-mcp', 'from-node-red', 'phone', 'security',
+					'dashboard', 'charts', 'subflows', 'groups', 'variables', 'disabling', 'history', 'backup', 'notifications', 'server-nodes',
+					'import-flows', 'apple-home', 'ai-mcp', 'from-node-red', 'phone', 'security',
 				]),
 				section('Writing nodes', 'nodes', ['node-studio', 'by-hand', 'node-api', 'widgets', 'packs', 'catalog', 'pack-checks', 'testing']),
 				{ label: 'Node reference', collapsed: true, items: [{ autogenerate: { directory: 'reference', collapsed: true } }] },

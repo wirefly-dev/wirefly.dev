@@ -29,3 +29,20 @@ deployed, it asks first: they are lost.
 
 The copies are in the project's `history/` folder, one JSON file each, kept out of git. They hold the
 nodes' settings as they are, secrets included: the files can only be read by Wirefly's own user.
+
+## With git
+
+To keep the project in a git repository too, on GitHub, GitLab or your own server:
+<kbd>Ctrl</kbd> <kbd>K</kbd> › *Version control: commit, push, pull…*. Passwords, accounts and the key below
+are never committed.
+
+A remote over `https://` works as git does on the server. For one over SSH (`git@host:…` or `ssh://…`), the
+project has a **deploy key** of its own:
+
+1. Set the remote, then **Create a key**.
+2. **Copy** the public key and add it to the repository, **with write access** (GitHub: *Settings › Deploy
+   keys*; GitLab: *Settings › Repository › Deploy keys*).
+3. Push.
+
+The key is in the project's `.ssh/` folder, kept out of git. The Docker image comes with `ssh`; elsewhere, it
+must be installed on the server.
