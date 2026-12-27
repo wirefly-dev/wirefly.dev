@@ -31,6 +31,21 @@ Delay, Join…), so every node of a pack is held too.
 
 Untick it to send the messages into the running flow: the lights, the e-mails and the files are then real.
 
+## Make a test
+
+Open a recording, and click **Make a test** on a message. A new tab opens, not deployed yet, with the message, a copy of
+the node and an **Assert** for what it gave: its payload, and the other properties it set. Read it, deploy, and run it in
+the **Tests** tab.
+
+- What the node gives **now** is taken as right: check it before you rely on the test.
+- The test holds a **copy** of the node. When you change the real one, change the copy too, or make the test again.
+- Wirefly runs the test once, apart from your flows, before showing it. A value that is not the same twice, such as the
+  time, is checked by its type only.
+- The variables the node uses come along in an Env node. A node that uses a secret one is refused, as the test would write
+  its result in the flow, readable.
+- Only the built-in nodes that work on messages can be tested this way: not one that acts or asks something outside, nor a
+  subflow. A Function runs its code each time the test runs.
+
 ## Where they are
 
 Recordings are in the project's `recordings/` folder, kept out of git, as real messages may be private. A
