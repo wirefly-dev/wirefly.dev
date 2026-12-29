@@ -47,8 +47,21 @@ The file stands alone: the code of Function and Template nodes is written into i
 To share a subflow on its own, open it and press the export button of its panel (or <kbd>Ctrl</kbd> <kbd>K</kbd>
 › *Export this flow or subflow…* while it is open): the file holds the subflow and those it uses, and no tab.
 
-On import, the subflows of a file are always added as **new** subflows, even when the project has one with the
-same name: the imported flow uses its own copies, and yours are left as they are.
+### When the project already has the subflow
+
+On import, Wirefly looks for each subflow of the file in the project: by its id, then by its name. When it finds
+one, the dialog lists what differs (settings, nodes, wires, parameters; the places on the canvas do not count), says
+how many nodes use yours, and asks what to do:
+
+- **Use mine**: the imported flow uses the subflow you have. This is the choice made for you when both are the same.
+- **Replace mine**: yours becomes the file's, everywhere it is used. The nodes that match keep their ids, and secret
+  variables keep their values. A password stays too, unless another setting of its node changed: with a new address,
+  it would go to another server, so you type it again.
+- **Add a copy**: the file's comes in as a new subflow, and yours is left alone. This is the choice made for you when
+  they differ.
+
+Nothing runs before you **Deploy**. A subflow that was renamed and has another id is not recognized: it comes in as a
+new one. The flow tab itself is always added as a new tab.
 
 ## Node-RED flows
 

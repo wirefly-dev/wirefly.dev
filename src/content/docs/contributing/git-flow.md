@@ -26,7 +26,7 @@ into `main` at the release, so that the published site documents it).
 
 - the **Docker image** `ghcr.io/wirefly-dev/wirefly:X.Y.Z` (and `latest`), for `amd64` and `arm64`;
 - the **GitHub release**, with notes generated from the changes, the **desktop app** builds and a
-  `SHA256SUMS` file;
+  `SHA256SUMS` file. When GitHub has no Apple Silicon machine free, that build is added later, by itself;
 - **this site**, rebuilt from the tagged code.
 
 Pushes to `develop` and pull requests build the image and the site too, without publishing them: a change

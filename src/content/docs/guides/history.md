@@ -46,3 +46,16 @@ project has a **deploy key** of its own:
 
 The key is in the project's `.ssh/` folder, kept out of git. The Docker image comes with `ssh`; elsewhere, it
 must be installed on the server.
+
+### See the changes on the canvas
+
+In *Version control*, **See them on the canvas** draws what a commit would hold, one picture per tab and subflow
+that differs: what was added is green, what changed is orange, what was removed is red and still in its place. Click a
+node to read its settings before and after, its code line by line. The other files that changed, such as the dashboard,
+are listed by name.
+
+**See what's new**, next to *Pull*, asks the remote for its new commits and draws them the same way. Nothing of the
+project changes until you press **Pull and deploy**.
+
+Passwords and secret variables are not in git, so a new password does not show there. Changes not deployed yet
+are not in the files: deploy first to see them.
