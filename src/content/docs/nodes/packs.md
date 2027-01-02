@@ -15,8 +15,8 @@ description: Install nodes from a file or a git repository, update them, and sha
   folder, like the nodes you write.
 - **A pack from a git repository** — an `https://` or `ssh://` address, optionally a branch or a tag. The
   pack goes to `nodes/packs/<name>/`. **Update** fetches the new commit and shows what changes: its
-  version, a licence change, the node types it removes; **Remove** takes the pack away. The server needs
-  `git` (the Docker image has it).
+  version, a licence change, the node types it removes. Its nodes then restart with the new code; the
+  others keep running. **Remove** takes the pack away. The server needs `git` (the Docker image has it).
 
 Before any install or update, you see the pack's title, version, licence and description, then **every
 check Wirefly made**, passed (✓), with a warning (⚠, installable but read it) or failed (✗, not
